@@ -122,7 +122,8 @@ GPSData GPSReader::_process_nmea_data(String nmea_data) {
     }
     
     String sentence = nmea_data.substring(start, end);
-    sentence = sentence.trim();
+
+    sentence.trim();  // bford: Not: sentence = sentence.trim();
     
     // Parse different sentence types
     if (sentence.startsWith("$GPRMC")) {

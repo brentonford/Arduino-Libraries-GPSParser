@@ -47,7 +47,10 @@ class GPSReader {
     bool has_new_data;
     
     void _process_buffer();
-    GPSData _process_nmea_data(String nmea_data);
+  
+  public:
+     GPSData _process_nmea_data(String nmea_data);  // bford: Move from private to public
+  
     void _parse_rmc(String sentence, GPSData &gps_data);
     void _parse_gga(String sentence, GPSData &gps_data);
     void _parse_gsa(String sentence, GPSData &gps_data);
